@@ -1,0 +1,66 @@
+db.Student.updateOne({age:31},{$set:{name:"John"}})
+
+db.Student.updateMany({city:"New Your"},{$set:{city:"New Jersey"}})
+
+db.Student.updateMany({age:{$gt:35}},{$set:{isActive:"false"}})
+
+db.Student.updateMany({},{$inc:{age:1}})
+
+db.Student.updateOne({name:"Eva"},{$set:{city:"Cambridge"}})
+
+db.Student.updateMany({name:"Sophia"},{$set:{isActive:"false"}})
+
+db.Student.updateMany({age:{$lt:30}},{$set:{city:"San Diego"}})
+
+db.Student.updateMany({},{$rename:{age:"years"}})
+
+db.Student.updateOne({name:"Nick"},{$set:{isActive:"true"}})
+
+db.Student.updateMany({},{$set:{country:"USA"}},{upsert:"true"})
+
+db.Student.updateOne({name:"David"},{$set:{city:"Orlando"}})
+
+db.Student.updateMany({},{$mul:{years:2}})
+
+db.Student.updateOne({name:"Tom"},{$unset:{city:""}})
+
+db.Student.updateMany({years:{$gt:30}},{$set:{premiumUser:"True"}},{upsert:"True"})
+
+db.Student.updateOne({name:"Jane"},{$set:{isActive:"true"}})
+
+db.Student.updateOne({name:"Lucy"},{$set:{isActive:"false"}})
+
+db.Student.deleteOne({name:"Nick"})
+
+db.Student.deleteMany({isActive:"false"})
+
+db.Student.deleteMany({city:"New York"})
+
+db.Student.deleteMany({years:{$gt:35}})
+
+db.Student.deleteOne({name:"Olivia"})
+
+db.Student.deleteMany({years:{$lt:25}})
+
+db.Student.deleteOne({isActive:"true"})
+
+db.Student.deleteMany({city:"Los Angeles"})
+
+db.Student.deleteMany({city:""})
+
+db.Student.updateOne({},{$rename:{city:"location"}})
+
+db.Student.updateOne({name:"John"},{$rename:{name:"FullName"}})
+
+db.Student.updateMany({},{$rename:{isActive:"status"}})
+
+db.Student.updateMany({sity:"'San Francisco"},{$rename:{years:"yearsOld"}})
+
+
+db.createCollection("Employee",{capped:true,size:100000,max:1000})
+db.Employee.insertMany([
+    { Ecode: 1, Ename: "John", EID: 1 },
+    { Ecode: 2, Ename: "Jane", age: 25, city: "Los Angeles", EID: 2 },
+    { Ecode: 3, Ename: "Tom", age: 35, EID: 3 },
+    { Ecode: 4, Ename: "Lucy", age: 28, city: "San Francisco", isActive: true, EID: 4 },
+    { Ename: "Dino", EID: 5 }])

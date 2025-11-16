@@ -1,0 +1,160 @@
+// 1. Create a new database named “Darshan”.
+use Darshan
+
+// 2. Create another new database named “DIET”.
+use DIET
+
+// 3. List all databases.
+show dbs
+
+// 4. Check the current database.
+db
+
+// 5. Drop “DIET” database.
+use DIET
+db.dropDatabase()
+
+// 6. Create a collection named “Student” in the “Darshan” database.
+use Darshan
+db.createCollection("Student")
+
+// 7. Create a collection named “Department” in the “Darshan” database.
+db.createCollection("Department")
+
+// 8. List all collections in the “Darshan” database.
+show collections
+
+// 9. Insert a single document using insertOne into “Department” collection.
+db.Department.insertOne({ Dname: "CE", HOD: "Patel" })
+
+// 10. Insert two documents using insertMany into “Department” collection.
+db.Department.insertMany([
+    { Dname: "IT" },
+    { Dname: "ICT" }
+])
+
+// 11. Drop a collection named “Department” from the “Darshan” database.
+db.Department.drop()
+
+// 12. Insert a single document using insertOne into “Student” collection.
+db.Student.insertOne({
+    Name: "YourName",
+    City: "YourCity",
+    Branch: "YourBranch",
+    Semester: 4,
+    Age: 21
+})
+
+// 13. Insert three documents using insertMany into “Student” collection.
+db.Student.insertMany([
+    { Name: "Friend1", City: "City1", Branch: "Branch1", Semester: 5, Age: 22 },
+    { Name: "Friend2", City: "City2", Branch: "Branch2", Semester: 6, Age: 23 },
+    { Name: "Friend3", City: "City3", Branch: "Branch3", Semester: 3, Age: 20 }
+])
+
+// 14. Check whether “Student” collection exists or not.
+show collections
+
+// 15. Check the stats of “Student” collection.
+db.Student.stats()
+
+// 16. Drop the “Student” collection.
+db.Student.drop()
+
+// 17. Create a collection named “Deposit”.
+db.createCollection("Deposit")
+
+// 18. Insert data into “Deposit” collection.
+db.Deposit.insertMany([
+    { ACTNO: 101, CNAME: "ANIL", BNAME: "VRCE", AMOUNT: 1000.00, CITY: "RAJKOT" },
+    { ACTNO: 102, CNAME: "SUNIL", BNAME: "AJNI", AMOUNT: 5000.00, CITY: "SURAT" },
+    { ACTNO: 103, CNAME: "MEHUL", BNAME: "KAROLBAGH", AMOUNT: 3500.00, CITY: "BARODA" },
+    { ACTNO: 104, CNAME: "MADHURI", BNAME: "CHANDI", AMOUNT: 1200.00, CITY: "AHMEDABAD" },
+    { ACTNO: 105, CNAME: "PRMOD", BNAME: "M.G. ROAD", AMOUNT: 3000.00, CITY: "SURAT" },
+    { ACTNO: 106, CNAME: "SANDIP", BNAME: "ANDHERI", AMOUNT: 2000.00, CITY: "RAJKOT" },
+    { ACTNO: 107, CNAME: "SHIVANI", BNAME: "VIRAR", AMOUNT: 1000.00, CITY: "SURAT" },
+    { ACTNO: 108, CNAME: "KRANTI", BNAME: "NEHRU PLACE", AMOUNT: 5000.00, CITY: "RAJKOT" }
+])
+
+// 19. Display all the documents of “Deposit” collection.
+db.Deposit.find()
+
+// 20. Drop the “Deposit” collection.
+db.Deposit.drop()
+
+
+-----------------------LAB - 9----------------------
+
+
+// Create and select the database named “BANK_INFO”.
+use BANK_INFO
+db.Deposit.insertMany([
+    { ACTNO: 101, CNAME: "ANIL", BNAME: "VRCE", AMOUNT: 1000, ADATE: "1-3-95" },
+    { ACTNO: 102, CNAME: "SUNIL", BNAME: "AJNI", AMOUNT: 5000, ADATE: "4-1-96" },
+    { ACTNO: 103, CNAME: "MEHUL", BNAME: "KAROLBAGH", AMOUNT: 3500, ADATE: "17-11-95" },
+    { ACTNO: 104, CNAME: "MADHURI", BNAME: "CHANDI", AMOUNT: 1200, ADATE: "17-12-95" },
+    { ACTNO: 105, CNAME: "PRMOD", BNAME: "M.G. ROAD", AMOUNT: 3000, ADATE: "27-3-96" },
+    { ACTNO: 106, CNAME: "SANDIP", BNAME: "ANDHERI", AMOUNT: 2000, ADATE: "31-3-96" },
+    { ACTNO: 107, CNAME: "SHIVANI", BNAME: "VIRAR", AMOUNT: 1000, ADATE: "5-9-95" },
+    { ACTNO: 108, CNAME: "KRANTI", BNAME: "NEHRU PLACE", AMOUNT: 5000, ADATE: "2-7-95" }
+])
+
+
+db.Deposit.find()
+
+db.Deposit.findOne({Amount:{$gt:1500}})
+
+db.Deposit.insertOne({ ACTNO: 109, CNAME: "KIRTI", BNAME: "VIRAR", AMOUNT: 3000, ADATE: "3-5-97" })
+
+db.Deposit.insertMany([
+    { ACTNO: 110, CNAME: "MITALI", BNAME: "ANDHERI", AMOUNT: 4500, ADATE: "4-9-95" },
+    { ACTNO: 111, CNAME: "RAJIV", BNAME: "NEHRU PLACE", AMOUNT: 7000, ADATE: "2-10-98" }
+])
+
+
+db.Deposit.find({ BNAME: "VIRAR" })
+
+db.Deposit.find({ AMOUNT: { $gte: 3000, $lte: 5000 } })
+
+
+db.Deposit.find({ AMOUNT: { $gt: 2000 }, BNAME: "VIRAR" })
+
+
+db.Deposit.find({}, { CNAME: 1, BNAME: 1, AMOUNT: 1, _id: 0 })
+
+db.Deposit.find().sort({ CNAME: 1 })
+
+
+
+db.Deposit.find().sort({ BNAME: -1 })
+
+db.Deposit.find().sort({ ACTNO: 1, AMOUNT: -1 })
+
+db.Deposit.find().limit(2)
+
+db.Deposit.find().skip(2).limit(1)
+
+
+db.Deposit.find().skip(5).limit(2)
+
+
+db.Deposit.countDocuments()
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

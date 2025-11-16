@@ -1,0 +1,126 @@
+db.Stock.insertMany([{ "_id": 1,
+ "company": "Company-A",
+ "sector": "Technology",
+ "eps": 5.2,
+ "pe": 15.3,
+ "roe": 12.8,
+ "sales": 300000,
+ "profit": 25000
+},
+{ "_id": 2,
+ "company": "Company-B",
+ "sector": "Finance",
+ "eps": 7.1,
+ "pe": 12.4,
+ "roe": 10.9,
+ "sales": 500000,
+ "profit": 55000
+},
+{ "_id": 3,
+ "company": "Company-C",
+ "sector": "Retail",
+ "eps": 3.8,
+ "pe": 22.1,
+ "roe": 9.5,
+ "sales": 200000,
+ "profit": 15000
+},
+{ "_id": 4,
+ "company": "Company-D",
+ "sector": "Technology",
+ "eps": 5.2,
+ "pe": 15.3,
+ "roe": 12.8,
+ "sales": 300000,
+ "profit": 25000
+},
+{ "_id": 5,"company": "Company-E",
+ "sector": "Finance",
+ "eps": 7.1,
+ "pe": 12.4,
+ "roe": 10.9,
+ "sales": 450000,
+ "profit": 40000
+},
+{ "_id": 6,
+ "company": "Company-F",
+ "sector": "Healthcare",
+ "eps": 3.8,
+ "pe": 18.9,
+ "roe": 9.5,
+ "sales": 500000,
+ "profit": 35000
+},
+{ "_id": 7,
+ "company": "Company-G",
+ "sector": "Retail",
+ "eps": 4.3,
+ "pe": 22.1,
+ "roe": 14.2,
+ "sales": 600000,
+ "profit": 45000
+},
+{
+ "_id": 8,
+ "company": "Company-H",
+ "sector": "Energy",
+ "eps": 6.5,
+ "pe": 10.5,
+ "roe": 16.4,
+ "sales": 550000,
+ "profit": 50000
+},
+{
+ "_id": 9,
+ "company": "Company-I",
+ "sector": "Consumer Goods",
+ "eps": 2.9,
+ "pe": 25.3,
+ "roe": 7.8,
+ "sales": 350000,
+ "profit": 20000
+}])
+
+
+db.Stock.createIndex({company:1})
+
+db.Stock.createIndex({sector:1,sales:1})
+
+
+db.Stock.getIndexes()
+
+db.Stock.dropIndex({company:1})
+
+var cursor_1 = db.Stock.find()
+
+var cursor_2 = db.Stock.find().limit(3)
+
+var cursor_3 = db.Stock.find().sort({sales:-1})
+
+var cursor_4 = db.Stock.find().skip(2)
+
+var cursor_5 = db.Stock.find().toArray()
+
+db.createCollection("Companies",{
+validator:{
+	$jsonSchema:{
+	bsonType:"object",
+	properties:{
+		company:{bsonType:"string"},
+		sector:{bsonType:"string"},
+}}}})
+
+
+
+db.createCollection("Scripts",{
+validator:{
+	$jsonSchema:{
+	bsonType:"object",
+	required: ["eps","pe","roe"],
+	properties:{
+		eps:{bsonType:"int"},
+		pe:{bsonType:"int"},
+		roe:{bsonType:"int"},
+}}}})
+
+
